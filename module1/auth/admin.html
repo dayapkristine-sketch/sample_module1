@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UGNAYAN - Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="brand-text">
+                <h1>UGNAYAN</h1>
+                <p>Admin Portal</p>
+                <span class="sub-text">Barangay Management</span>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="#" class="nav-link active" onclick="showSection('dashboard', this)"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="showSection('residents', this)"><i class="fa-solid fa-users"></i> Residents</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('Complaints', this)"><i class="fa-solid fa-triangle-exclamation"></i> Complaints</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('Calamity Alerts', this)"><i class="fa-solid fa-bullhorn"></i> Calamity Alerts</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('Scheduling', this)"><i class="fa-regular fa-calendar-days"></i> Scheduling</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('Item Management', this)"><i class="fa-solid fa-box-open"></i> Item Management</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('Document Requests', this)"><i class="fa-regular fa-file-lines"></i> Document Requests</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('Incident Log', this)"><i class="fa-solid fa-book-open"></i> Incident Log</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('Healthcare', this)"><i class="fa-regular fa-heart"></i> Healthcare</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('BHW', this)"><i class="fa-solid fa-stethoscope"></i> BHW Module</a></li>
+            <li class="nav-item"><a href="#" class="nav-link" onclick="genericModule('Communication', this)"><i class="fa-regular fa-message"></i> Communication</a></li>
+        </ul>
+
+        <div class="user-profile-bottom">
+            <div class="user-info-sidebar">
+                <div class="avatar">A</div>
+                <div class="user-details">
+                    <h4>Admin User</h4>
+                    <span class="status">Administrator</span>
+                </div>
+            </div>
+            <a href="#" class="logout-btn" id="adminLogout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-title">
+                <h2 id="module-title">Module 1: Integrated Management</h2>
+                <p id="current-date"></p>
+            </div>
+            <div class="topbar-actions">
+                <button class="btn-primary" onclick="openBroadcastModal()"><i class="fa-solid fa-paper-plane"></i> Bulk Notify</button>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="stats-grid" id="stats-area">
+                <div class="stat-card">
+                    <div class="stat-title">Total Population</div>
+                    <div class="stat-value" id="total-residents">1,248</div>
+                    <div class="stat-trend trend-up"><i class="fa-solid fa-arrow-trend-up"></i> +4% vs last month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Pending Verifications</div>
+                    <div class="stat-value text-amber-600" id="pending-count">12</div>
+                    <div class="stat-subtext">Requires document review</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">System Health</div>
+                    <div class="stat-value" style="color: #4CAF50;">Online</div>
+                    <div class="stat-subtext">All modules active</div>
+                </div>
+            </div>
+
+            <div class="panel" id="resident-section">
+                <div class="panel-header">
+                    <h3 id="panel-heading">Pending Resident Verification</h3>
+                    <div class="filters">
+                        <input type="text" id="searchInput" placeholder="Search by name..." class="btn-outline" onkeyup="filterTable()">
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Applicant Name</th>
+                            <th>Purok</th>
+                            <th>Submitted Documents</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-table-body">
+                        <tr>
+                            <td>Maria Clara</td>
+                            <td>Purok 1</td>
+                            <td>
+                                <button class="btn-view-docs" onclick="viewResidentDocs('Maria Clara', 'PhilID_Front.jpg', 'Brgy_Indigency.pdf')">
+                                    <i class="fa-solid fa-file-pdf"></i> View Documents (2)
+                                </button>
+                            </td>
+                            <td>May 10, 2026</td>
+                            <td class="item-actions">
+                                <button class="btn-approve" onclick="updateStatus(this, 'Approved')">Approve</button>
+                                <button class="btn-reject" onclick="updateStatus(this, 'Rejected')">Reject</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juan Luna</td>
+                            <td>Purok 4</td>
+                            <td>
+                                <button class="btn-view-docs" onclick="viewResidentDocs('Juan Luna', 'Voters_ID.png', 'Electricity_Bill.jpg')">
+                                    <i class="fa-solid fa-file-image"></i> View Documents (2)
+                                </button>
+                            </td>
+                            <td>May 11, 2026</td>
+                            <td class="item-actions">
+                                <button class="btn-approve" onclick="updateStatus(this, 'Approved')">Approve</button>
+                                <button class="btn-reject" onclick="updateStatus(this, 'Rejected')">Reject</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Bulk Notification System</h3>
+                <span class="modal-close" onclick="closeModal('modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Message Audience</label>
+                    <select><option>All Verified Residents</option><option>By Purok</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Message Content</label>
+                    <textarea id="broadcastMsg" placeholder="Type your announcement here..."></textarea>
+                </div>
+                <button class="btn-primary w-full" onclick="sendBlast()">Broadcast Message</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="docModal" class="modal">
+        <div class="modal-content doc-modal-content">
+            <div class="modal-header">
+                <h3 id="docModalTitle">Document Review</h3>
+                <span class="modal-close" onclick="closeModal('docModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Reviewing submitted files for verification:</p>
+                <div class="doc-preview-area">
+                    <div class="doc-item">
+                        <i class="fa-solid fa-address-card"></i>
+                        <span id="docName1">Loading...</span>
+                        <button class="btn-view-docs" onclick="alert('Viewing Full Resolution...')">Open File</button>
+                    </div>
+                    <div class="doc-item">
+                        <i class="fa-solid fa-house-user"></i>
+                        <span id="docName2">Loading...</span>
+                        <button class="btn-view-docs" onclick="alert('Viewing Full Resolution...')">Open File</button>
+                    </div>
+                </div>
+                <hr>
+                <div class="modal-footer" style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button class="btn-approve w-full" onclick="closeModal('docModal'); alert('Profile verified based on documents.')">Verify Files</button>
+                    <button class="btn-reject w-full" onclick="closeModal('docModal'); alert('Files flagged for re-upload.')">Flag Issues</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initial Data and Clock
+            const stats = { totalResidents: 1248, pendingVerifications: 12 };
+            document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-US', { 
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+            });
+
+            // 2. Navigation Active State Handling
+            const updateActiveLink = (clickedLink) => {
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                clickedLink.classList.add('active');
+            };
+
+            // 3. Section Switching Logic
+            window.showSection = (section, link) => {
+                updateActiveLink(link);
+                const statsArea = document.getElementById('stats-area');
+                const residentSection = document.getElementById('resident-section');
+                const moduleTitle = document.getElementById('module-title');
+                const panelHeading = document.getElementById('panel-heading');
+
+                if (section === 'dashboard') {
+                    statsArea.style.display = 'grid';
+                    residentSection.style.display = 'block';
+                    moduleTitle.innerText = "Module 1: Integrated Management";
+                    panelHeading.innerText = "Pending Resident Verification";
+                } else if (section === 'residents') {
+                    statsArea.style.display = 'none';
+                    residentSection.style.display = 'block';
+                    moduleTitle.innerText = "Resident Records & Verification";
+                    panelHeading.innerText = "All Registered Residents";
+                }
+            };
+
+            // 4. Sidebar Generic Module Handler
+            window.genericModule = (moduleName, link) => {
+                updateActiveLink(link);
+                document.getElementById('stats-area').style.display = 'none';
+                document.getElementById('resident-section').style.display = 'none';
+                document.getElementById('module-title').innerText = "Module: " + moduleName;
+                alert(moduleName + " Module is active. This section is ready for data integration.");
+            };
+
+            // 5. Verification Logic
+            window.updateStatus = (btn, status) => {
+                const row = btn.closest('tr');
+                const name = row.cells[0].innerText;
+                if(confirm(`Confirm action: ${status} ${name}?`)) {
+                    alert(`Resident ${name} ${status} successfully.`);
+                    row.style.transition = '0.5s';
+                    row.style.opacity = '0';
+                    setTimeout(() => {
+                        row.remove();
+                        stats.pendingVerifications--;
+                        document.getElementById('pending-count').innerText = stats.pendingVerifications;
+                    }, 500);
+                }
+            };
+
+            // 6. Modal & Document Viewer
+            window.viewResidentDocs = (residentName, file1, file2) => {
+                document.getElementById('docModalTitle').innerText = "Review: " + residentName;
+                document.getElementById('docName1').innerText = file1;
+                document.getElementById('docName2').innerText = file2;
+                document.getElementById('docModal').style.display = 'block';
+            };
+
+            window.openBroadcastModal = () => document.getElementById('modal').style.display = 'block';
+            window.closeModal = (id) => document.getElementById(id).style.display = 'none';
+            
+            window.sendBlast = () => { 
+                if(!document.getElementById('broadcastMsg').value) return alert("Please type a message.");
+                alert('Broadcast Sent to all verified residents.'); 
+                closeModal('modal'); 
+            };
+
+            // 7. Logout Logic
+            document.getElementById('adminLogout').addEventListener('click', (e) => {
+                e.preventDefault();
+                if(confirm("Sign out of the UGNAYAN Admin Portal?")) {
+                    window.location.href = 'login.html';
+                }
+            });
+
+            // Close modals on outside click
+            window.onclick = (e) => { if (e.target.className === 'modal') e.target.style.display = "none"; };
+        });
+
+        // Search Filter (Outside DOMContentLoaded for simplicity)
+        function filterTable() {
+            let input = document.getElementById("searchInput").value.toUpperCase();
+            let rows = document.getElementById("pending-table-body").getElementsByTagName("tr");
+            for (let row of rows) {
+                let name = row.cells[0].textContent || row.cells[0].innerText;
+                row.style.display = name.toUpperCase().indexOf(input) > -1 ? "" : "none";
+            }
+        }
+    </script>
+
+    <style>
+        .doc-modal-content { max-width: 500px; }
+        .doc-preview-area { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-top: 10px; }
+        .doc-item { display: flex; align-items: center; justify-content: space-between; padding: 10px; background: white; margin-bottom: 10px; border-radius: 5px; border: 1px solid #e2e8f0; }
+        .doc-item i { font-size: 1.5rem; color: #8B1515; }
+        .w-full { width: 100%; }
+        .nav-link { cursor: pointer; }
+    </style>
+</body>
+</html>

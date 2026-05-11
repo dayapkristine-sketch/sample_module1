@@ -1,0 +1,247 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+}
+
+/* LEFT PANEL */
+.left-panel {
+  width: 50%;
+  background: #8b0000;
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logo {
+  text-align: center;
+}
+
+.logo .icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.logo h1 {
+  font-size: 36px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-weight: bold;
+}
+
+.desc {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* RIGHT PANEL */
+.right-panel {
+  width: 50%;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* LOGIN BOX */
+.login-box {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 360px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.small {
+  font-size: 13px;
+  margin-bottom: 20px;
+  color: gray;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: #f1f1f1;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+.tab.active {
+  background: #8b0000;
+  color: white;
+  font-weight: bold;
+}
+
+/* FORM */
+label {
+  font-size: 14px;
+  margin-top: 10px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* PASSWORD */
+.password-field {
+  position: relative;
+}
+
+.password-field span {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+}
+
+/* OPTIONS */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* CUSTOM CHECKBOX */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 25px;
+  cursor: pointer;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+}
+
+.checkmark {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  height: 16px;
+  width: 16px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: white;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background: #8b0000;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.checkbox-container .checkmark:after {
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.forgot {
+  color: #8b0000;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+/* BUTTON */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: #8b0000;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #a00000;
+}
+
+/* INFO BOX */
+.info-box {
+  margin-top: 15px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* REGISTER */
+.register {
+  margin-top: 15px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.register a {
+  color: #8b0000;
+}
+
+/* FOOTER */
+footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: gray;
+}
